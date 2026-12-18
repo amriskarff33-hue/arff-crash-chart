@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AM RISK AND TRAINING — ARFF Crash Chart</title>
+<meta name="description" content="AM RISK AND TRAINING · Semper Paratus. Offline aircraft rescue and fire fighting crash chart — 40 aircraft types across 9 manufacturers, 16 emergency scenarios, manufacturer crash-chart pages, cargo section and hazard references. Made by the IAM-ASi team. No server.">
+<meta name="theme-color" content="#04101f">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="css/app.css?v=7">
+</head>
+<body>
+<!-- Manufacturer logo sprite. Symbols are INLINED (not external <use>)
+     because Chrome blocks cross-file SVG references under file://.
+     Referenced in-page as <use href="#logo-..."/> which always works. -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <!-- Airbus: stylised A with wing sweep -->
+  <symbol id="logo-airbus" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-ab" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#002B5C"/><stop offset="100%" stop-color="#001A3A"/>
+      </linearGradient>
+      <linearGradient id="mk-ab2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0066CC"/><stop offset="100%" stop-color="#00A8E8"/>
+      </linearGradient>
+    </defs>
+    <rect width="30" height="30" rx="4" fill="url(#mk-ab)"/>
+    <path d="M15 6 L9 22 L12.5 22 L15 16 L17.5 22 L21 22 Z" fill="none" stroke="url(#mk-ab2)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M11 17 L19 17" stroke="url(#mk-ab2)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- Boeing: orbit ring -->
+  <symbol id="logo-boeing" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#001F3F"/><stop offset="100%" stop-color="#000F26"/>
+      </linearGradient>
+      <linearGradient id="mk-bb" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#005EB8"/><stop offset="100%" stop-color="#00A0E4"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-bg)"/>
+    <circle cx="15" cy="15" r="11" fill="none" stroke="url(#mk-bb)" stroke-width="1.8"/>
+    <ellipse cx="15" cy="15" rx="9.5" ry="4.5" fill="none" stroke="url(#mk-bb)" stroke-width="1.2" transform="rotate(-25 15 15)"/>
+    <circle cx="15" cy="15" r="3.2" fill="url(#mk-bb)"/>
+  </symbol>
+  <!-- Bombardier: compass star -->
+  <symbol id="logo-bombardier" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-bdg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#002040"/><stop offset="100%" stop-color="#001020"/>
+      </linearGradient>
+      <linearGradient id="mk-bdl" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C9924F"/><stop offset="100%" stop-color="#E8C07A"/>
+      </linearGradient>
+    </defs>
+    <rect width="30" height="30" rx="4" fill="url(#mk-bdg)"/>
+    <g stroke="url(#mk-bdl)" stroke-width="1.4" stroke-linecap="round">
+      <line x1="15" y1="5" x2="15" y2="25"/>
+      <line x1="5" y1="15" x2="25" y2="15"/>
+      <line x1="8" y1="8" x2="22" y2="22"/>
+      <line x1="22" y1="8" x2="8" y2="22"/>
+    </g>
+    <circle cx="15" cy="15" r="3" fill="url(#mk-bdl)"/>
+  </symbol>
+  <!-- Embraer: E with swept wings -->
+  <symbol id="logo-embraer" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-eg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0B1D3A"/><stop offset="100%" stop-color="#061020"/>
+      </linearGradient>
+      <linearGradient id="mk-er" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00A859"/><stop offset="100%" stop-color="#3FD08A"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-eg)"/>
+    <path d="M10 8 V22 M10 8 H17 M10 15 H15 M10 22 H17" fill="none" stroke="url(#mk-er)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M17 10 L22 6" stroke="url(#mk-er)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M17 20 L22 24" stroke="url(#mk-er)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- ATR: propeller disc -->
+  <symbol id="logo-atr" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-ag" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#001F3F"/><stop offset="100%" stop-color="#000F26"/>
+      </linearGradient>
+      <linearGradient id="mk-ar" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D9480F"/><stop offset="100%" stop-color="#E8541E"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-ag)"/>
+    <circle cx="15" cy="15" r="10" fill="none" stroke="url(#mk-ar)" stroke-width="1.6"/>
+    <g stroke="url(#mk-ar)" stroke-width="2.5" stroke-linecap="round">
+      <line x1="15" y1="7" x2="15" y2="23"/>
+      <line x1="7" y1="15" x2="23" y2="15"/>
+      <line x1="9" y1="9" x2="21" y2="21"/>
+      <line x1="21" y1="9" x2="9" y2="21"/>
+    </g>
+    <circle cx="15" cy="15" r="3" fill="url(#mk-ar)"/>
+  </symbol>
+  <!-- Fokker: F monogram -->
+  <symbol id="logo-fokker" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-fg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0B1D3A"/><stop offset="100%" stop-color="#061020"/>
+      </linearGradient>
+      <linearGradient id="mk-fr" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D9480F"/><stop offset="100%" stop-color="#FF6B1A"/>
+      </linearGradient>
+    </defs>
+    <rect width="30" height="30" rx="4" fill="url(#mk-fg)"/>
+    <path d="M9 22 V8 H18 M9 15 H16" fill="none" stroke="url(#mk-fr)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 10 Q21 10 21 13 Q21 16 18 16" fill="none" stroke="url(#mk-fr)" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <!-- McDonnell Douglas: MD monogram -->
+  <symbol id="logo-mcdonnelldouglas" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-dg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#001A35"/><stop offset="100%" stop-color="#000D1F"/>
+      </linearGradient>
+      <linearGradient id="mk-db" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#005EB8"/><stop offset="100%" stop-color="#00A0E4"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-dg)"/>
+    <text x="15" y="20.5" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="url(#mk-db)" text-anchor="middle" letter-spacing="-0.5">MD</text>
+    <path d="M8 24 L22 24" stroke="url(#mk-db)" stroke-width="1.5" stroke-dasharray="2 2"/>
+  </symbol>
+  <!-- British Aerospace: roundel -->
+  <symbol id="logo-britishaerospace" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-ng" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#001830"/><stop offset="100%" stop-color="#000A1E"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-ng)"/>
+    <circle cx="15" cy="15" r="10" fill="#0033A0"/>
+    <circle cx="15" cy="15" r="6" fill="#C8102E"/>
+    <circle cx="15" cy="15" r="3" fill="#0033A0"/>
+  </symbol>
+  <!-- Saab: griffin crest -->
+  <symbol id="logo-saab" viewBox="0 0 30 30">
+    <defs>
+      <linearGradient id="mk-ssg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#001F3F"/><stop offset="100%" stop-color="#000F26"/>
+      </linearGradient>
+      <linearGradient id="mk-ssl" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#C9924F"/><stop offset="100%" stop-color="#E8C07A"/>
+      </linearGradient>
+    </defs>
+    <circle cx="15" cy="15" r="14" fill="url(#mk-ssg)"/>
+    <path d="M15 6 C12 8 8 10 8 14 C8 18 11 20 15 24 C19 20 22 18 22 14 C22 10 18 8 15 6 Z" fill="url(#mk-ssl)"/>
+    <path d="M15 9 V14 M13 12 H17" stroke="#001F3F" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ── App bar ───────────────────────────────────────────────────────── -->
+<header class="appbar" id="appbar">
+  <button class="appbar__back" id="navBack" hidden aria-label="Go back">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <img class="appbar__mark" src="assets/logo-mark.jpg" alt="" width="30" height="30"
+       style="flex:0 0 30px">
+  <h1 class="appbar__title" id="appbarTitle">Crash Chart</h1>
+  <button class="appbar__star" id="navStar" hidden aria-label="Save this type">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</header>
+
+<!-- ── Route view ────────────────────────────────────────────────────── -->
+<main id="view" class="view" aria-live="polite"></main>
+
+<!-- ── Bottom navigation ─────────────────────────────────────────────── -->
+<nav class="tabbar" id="tabbar" aria-label="Primary">
+  <a href="#/" data-nav="home" class="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>
+    </svg>
+    <span>Home</span>
+  </a>
+  <a href="#/cargo" data-nav="cargo">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/>
+    </svg>
+    <span>Cargo</span>
+  </a>
+  <a href="#/saved" data-nav="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/>
+    </svg>
+    <span>Saved</span>
+  </a>
+  <a href="#/about" data-nav="about">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 8h.01"/>
+    </svg>
+    <span>About</span>
+  </a>
+</nav>
+
+<!-- ── Scripts: classic, ordered, no modules so file:// works ────────── -->
+<script src="js/store.js?v=6"></script>
+<script src="js/data/aircraft.js?v=6"></script>
+<script src="js/data/scenarios.js?v=6"></script>
+<script src="js/data/arff-ref.js?v=6"></script>
+<script src="js/data/fleet-extra-a.js?v=6"></script>
+<script src="js/data/fleet-extra-b.js?v=6"></script>
+<script src="js/data/fleet-extra-c.js?v=6"></script>
+<script src="js/data/fleet-extra-d.js?v=6"></script>
+<script src="js/data/charts.js?v=6"></script>
+<script src="js/data/photos-aircraft.js?v=6"></script>
+<script src="js/data/incident-photos.js?v=6"></script>
+<script src="js/data/photos.js?v=6"></script>
+<script src="js/data/aircraft-detail-photos.js?v=6"></script>
+<script src="js/data/helicopters.js?v=6"></script>
+<script src="js/data/photos-helicopters.js?v=6"></script>
+<script src="js/data/charts-helicopters.js?v=6"></script>
+<script src="js/data/heli-scenarios.js?v=6"></script>
+<script src="js/data/uav.js?v=6"></script>
+<script src="js/data/signals.js?v=6"></script>
+<script src="js/art/aircraft.js?v=6"></script>
+<script src="js/art/hazard.js?v=6"></script>
+<script src="js/art/heli.js?v=6"></script>
+<script src="js/app.js?v=8"></script>
+</body>
+</html>
