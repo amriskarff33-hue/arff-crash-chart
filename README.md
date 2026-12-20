@@ -434,10 +434,15 @@ the data files automatically.
 ## Repository & checks
 
 Source lives at **https://github.com/amriskarff33-hue/arff-crash-chart**
-(private while redistribution clearance for the ICAO / Airbus / FDOT material
-is still being confirmed — flip it to public from the repo's Settings once the
-SME and management sign off). The repo is the app folder itself: `index.html`
-is at the root, so cloning it gives a folder you can open straight away.
+and the live copy is **https://amriskarff33-hue.github.io/arff-crash-chart/**.
+The repo is the app folder itself: `index.html` is at the root, so cloning it
+gives a folder you can open straight away.
+
+> **Redistribution note.** The repo and Pages copy are public so the team can
+> reach them, but the bundled ICAO signal figures and Airbus / FDOT ground-rescue
+> pages are included for internal training use. Their public-redistribution
+> position is still being confirmed — see `SME-REVIEW.md` before promoting the
+> link outside AM RISK AND TRAINING.
 
 Dev-only `qa/` scratch output, zips and OS metadata are git-ignored. Two
 dependency-free Node scripts guard the "it just works offline" promise:
