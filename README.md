@@ -28,6 +28,10 @@ and every card says so. See *The draft rule* below.
 
 ## Run it
 
+**Live copy:** <https://amriskarff33-hue.github.io/arff-crash-chart/> — handy for a
+quick look or a link to send someone. The offline folder is still the primary
+distribution: it needs no network at all.
+
 No build step, no server, no framework, no network.
 
 1. Copy the `arff-crash-chart` folder anywhere on the device.
